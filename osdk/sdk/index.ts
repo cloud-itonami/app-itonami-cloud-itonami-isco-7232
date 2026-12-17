@@ -1,22 +1,16 @@
-export {
-  assignCrewToBay,
-  coordinatePartsOrder,
-  flagSafetyConcern,
-  logBaySchedule,
-  recordGovernorDecision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewAssignment,
-  GovernorLog,
-  MaintenanceBay,
-  PartsOrder,
-  SafetyConcern,
-  WorkRecord,
+  RepositoryAnchor,
+  Isco7232ConceptNode,
+  Isco7232CrosswalkEdge,
+  Isco7232Receipt,
+  Isco7232SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceBay } from './MaintenanceBay.js';
+import type { Isco7232SchemeEntry } from './Isco7232SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PartsOrder {
+export namespace Isco7232Receipt {
   export type PropertyKeys =
-    | 'bayId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedArrival'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemDescription'
-    | 'orderId'
-    | 'orderStatus'
-    | 'quantity'
-    | 'totalCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly bay: $SingleLinkAccessor<MaintenanceBay>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7232SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BayId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bayId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace PartsOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedArrival'
-     */
-    readonly estimatedArrival: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace PartsOrder {
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'ReceiptId'
      */
-    readonly orderId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RootCid'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCost'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalCost: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PartsOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PartsOrder, PartsOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7232Receipt, Isco7232Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PartsOrder.Props = keyof PartsOrder.Props,
-  > = $Osdk.Instance<PartsOrder, OPTIONS, K>;
+    K extends keyof Isco7232Receipt.Props = keyof Isco7232Receipt.Props,
+  > = $Osdk.Instance<Isco7232Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PartsOrder.Props = keyof PartsOrder.Props,
+    K extends keyof Isco7232Receipt.Props = keyof Isco7232Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PartsOrder extends $ObjectTypeDefinition {
+export interface Isco7232Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PartsOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isco7232Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PartsOrder.ObjectSet;
-    props: PartsOrder.Props;
-    linksType: PartsOrder.Links;
-    strictProps: PartsOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'PartsOrder';
-    description: 'A parts or consumables order coordinated by the scheduling/logistics actor for bay operations.';
-    displayName: 'Parts Order';
+    objectSet: Isco7232Receipt.ObjectSet;
+    props: Isco7232Receipt.Props;
+    linksType: Isco7232Receipt.Links;
+    strictProps: Isco7232Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7232Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7232.';
+    displayName: 'ISCO-7232 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface PartsOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bay: $ObjectMetadata.Link<MaintenanceBay, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7232SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BayId'
+       *   display name: 'CanonicalTargetId'
        */
-      bayId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface PartsOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedArrival'
-       */
-      estimatedArrival: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface PartsOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'ReceiptId'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RootCid'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCost'
+       *   display name: 'SchemeEntryId'
        */
-      totalCost: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PartsOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PartsOrder';
+    rid: 'ri.Isco7232Receipt';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PartsOrder = {
+export const Isco7232Receipt = {
   type: 'object',
-  apiName: 'PartsOrder',
+  apiName: 'Isco7232Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PartsOrder',
+    rid: 'ri.Isco7232Receipt',
   },
-} satisfies PartsOrder & { internalDoNotUseMetadata: { rid: string } } as PartsOrder;
+} satisfies Isco7232Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7232Receipt;
