@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace coordinatePartsOrder {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bayId: {
-      displayName: 'BayId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,12 +47,6 @@ export namespace coordinatePartsOrder {
       nullable: false;
       type: 'boolean';
     };
-    estimatedArrival: {
-      displayName: 'EstimatedArrival';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,35 +59,35 @@ export namespace coordinatePartsOrder {
       nullable: false;
       type: 'string';
     };
-    itemDescription: {
-      displayName: 'ItemDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    orderId: {
-      displayName: 'OrderId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    orderStatus: {
-      displayName: 'OrderStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    quantity: {
-      displayName: 'Quantity';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    totalCost: {
-      displayName: 'TotalCost';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace coordinatePartsOrder {
   };
 
   /**
-   * Initiates or updates a parts/consumables order for a maintenance bay, coordinated by the logistics actor.
+   * Deterministically register a ISCO-7232 concept node from the official codebook.
    */
   export interface Params {
-    readonly bayId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedArrival?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly itemDescription: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly orderId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderStatus: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantity: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalCost?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace coordinatePartsOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates or updates a parts/consumables order for a maintenance bay, coordinated by the logistics actor.
+     * Deterministically register a ISCO-7232 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: coordinatePartsOrder.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<coordinatePartsOrder.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Initiates or updates a parts/consumables order for a maintenance bay, coordinated by the logistics actor.
+ * Deterministically register a ISCO-7232 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bayId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [estimatedArrival]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} itemDescription
- * @param {ActionParam.PrimitiveType<"string">} orderId
- * @param {ActionParam.PrimitiveType<"string">} orderStatus
- * @param {ActionParam.PrimitiveType<"integer">} quantity
- * @param {ActionParam.PrimitiveType<"double">} [totalCost]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface coordinatePartsOrder extends ActionDefinition<coordinatePartsOrder.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'coordinatePartsOrder';
-    description: 'Initiates or updates a parts/consumables order for a maintenance bay, coordinated by the logistics actor.';
-    displayName: 'Coordinate Parts Order';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-7232 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      PartsOrder: {
+      Isco7232ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: coordinatePartsOrder.ParamsDefinition;
-    rid: 'ri.action.coordinate-parts-order';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'coordinate-parts-order';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: coordinatePartsOrder.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'coordinatePartsOrder';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'coordinate-parts-order';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const coordinatePartsOrder: coordinatePartsOrder = {
-  apiName: 'coordinatePartsOrder',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'coordinate-parts-order',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

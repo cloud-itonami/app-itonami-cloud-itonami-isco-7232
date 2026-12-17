@@ -1,6 +1,6 @@
-export { CrewAssignment } from './objects/CrewAssignment.js';
-export { GovernorLog } from './objects/GovernorLog.js';
-export { MaintenanceBay } from './objects/MaintenanceBay.js';
-export { PartsOrder } from './objects/PartsOrder.js';
-export { SafetyConcern } from './objects/SafetyConcern.js';
-export { WorkRecord } from './objects/WorkRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco7232ConceptNode } from './objects/Isco7232ConceptNode.js';
+export { Isco7232CrosswalkEdge } from './objects/Isco7232CrosswalkEdge.js';
+export { Isco7232Receipt } from './objects/Isco7232Receipt.js';
+export { Isco7232SchemeEntry } from './objects/Isco7232SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
